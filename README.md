@@ -114,7 +114,7 @@ python tools/generate_card_art.py
 ├─ scripts/                     打包脚本
 ├─ docs/                        设计、卡池与 UI 架构文档
 │  └─ screenshots/              文档截图
-├─ .github/                     CI、issue / PR 模板
+├─ .github/                     issue / PR 模板
 ├─ package.json
 └─ README.md
 ```
