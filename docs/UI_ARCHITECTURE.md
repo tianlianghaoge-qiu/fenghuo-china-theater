@@ -96,7 +96,7 @@ App.hoverCard     // ChinaCardHover 实例
 1. `render()` 只负责生成 HTML，不写长生命周期副作用。
 2. 动画、音频、DOM 测量放到 `scheduleAfterRender()` / `requestAnimationFrame`。
 3. 规则相关逻辑放 `src/web/js/china/engine.js`，UI 只调用公开方法。
-4. 飞牌 ghost 落到目标位后，场上卡牌直接接管，不再播放第二次 reveal。
+5. 飞牌 ghost 落到目标位后，场上卡牌直接接管，不再播放第二次 reveal。
 5. 卡牌字段和卡组配方放 `src/web/js/china/data.js`，不要写死在 UI 模板里。
 6. 新卡包走 `src/web/js/china/cards/`，不要改核心 48 张的卡组配方。
 

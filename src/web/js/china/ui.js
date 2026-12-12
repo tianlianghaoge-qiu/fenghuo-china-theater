@@ -1201,6 +1201,75 @@
     App.hoverInfo = null;
   }
 
+  /* 选中/取消选中只更新局部状态，不重建牌桌，避免场上卡牌闪烁。 */
+  function refreshSelectionUI() {
+    if (!App.game || App.screen !== 'battle') return;
+    var ctx = buildContext();
+
+    document.querySelectorAll('.hand-card[data-card-uid]').forEach(function (card) {
+      var on = card.getAttribute('data-card-uid') === App.selectedCardUid;
+      card.classList.toggle('is-selected', on);
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var slot = card.closest('.hand-slot');
+      if (slot) slot.classList.toggle('is-selected', on);
+    });
+
+    document.querySelectorAll('[data-unit-uid]').forEach(function (el) {
+      var uid = el.getAttribute('data-unit-uid');
+      el.classList.toggle('is-selected', uid === App.selectedUnitUid);
+      el.classList.toggle('is-targetable', ctx.attackTargets.has(uid) || ctx.orderTargets.has(uid));
+    });
+
+    document.querySelectorAll('.china-support-slot.is-empty[data-owner="0"]').forEach(function (el) {
+      var slot = Number(el.getAttribute('data-slot'));
+      var valid = ctx.interactive && ctx.deploySupport.has(slot);
+      el.classList.toggle('valid-deploy', valid);
+      if (valid) {
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        if (!el.querySelector('.slot-hint')) el.insertAdjacentHTML('beforeend', '<span class="slot-hint">部署</span>');
+      } else {
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+        var hint = el.querySelector('.slot-hint');
+        if (hint) hint.remove();
+      }
+    });
+
+    document.querySelectorAll('.china-front-slot.is-empty.player-front[data-owner="0"]').forEach(function (el) {
+      var lane = Number(el.getAttribute('data-lane'));
+      var canDeploy = ctx.interactive && ctx.deployFront.has(lane);
+      var canPush = ctx.interactive && ctx.pushLanes.has(lane);
+      var valid = canDeploy || canPush;
+      el.classList.toggle('is-valid', valid);
+      if (valid) {
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        var hint = el.querySelector('.slot-hint');
+        if (!hint) {
+          hint = document.createElement('span');
+          hint.className = 'slot-hint';
+          el.appendChild(hint);
+        }
+        hint.textContent = canDeploy ? '部署' : '推进';
+      } else {
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+        var oldHint = el.querySelector('.slot-hint');
+        if (oldHint) oldHint.remove();
+      }
+    });
+
+    var enemyHq = document.querySelector('.china-hq.is-enemy');
+    if (enemyHq) enemyHq.classList.toggle('is-targetable', ctx.hqTargetable);
+
+    var prompt = document.querySelector('.action-prompt');
+    if (prompt) prompt.innerHTML = actionPrompt(ctx);
+
+    if (!App.selectedCardUid) App.lastSelectedHandUid = null;
+    else animateSelectedHand();
+  }
+
   function handleFaction(id) {
     if (!DATA.FACTIONS[id]) return;
     setFactionDefaults(id);
@@ -1231,13 +1300,13 @@
       if (g.state.active === 1) toast('现在是对手的回合。', 'error');
       return;
     }
-    if (App.selectedCardUid === uid) { App.selectedCardUid = null; render(); return; }
+    if (App.selectedCardUid === uid) { App.selectedCardUid = null; refreshSelectionUI(); return; }
     var check = g.getPlayability(uid);
     App.selectedCardUid = uid;
     App.selectedUnitUid = null;
     App.hoverInfo = null;
     Sound.play('select');
-    render();
+    refreshSelectionUI();
     if (!check.ok) toast(check.reason, 'error');
   }
 
@@ -1301,7 +1370,7 @@
       if (def.kind === 'order') { toast('这张指令无需目标，点击“施放”。', 'error'); return; }
       App.selectedCardUid = null;
     }
-    if (App.selectedUnitUid === uid) { App.selectedUnitUid = null; render(); return; }
+    if (App.selectedUnitUid === uid) { App.selectedUnitUid = null; refreshSelectionUI(); return; }
     if (App.selectedUnitUid) {
       var attacker = getUnit(App.selectedUnitUid);
       if (attacker && attacker.owner === 0 && g.state.active === 0) {
@@ -1318,7 +1387,7 @@
       App.selectedCardUid = null;
       App.hoverInfo = null;
       Sound.play('select');
-      render();
+      refreshSelectionUI();
     } else {
       App.hoverInfo = { kind: 'unit', uid: uid };
       updateIntel();
@@ -1416,7 +1485,7 @@
       case 'unit': handleUnitClick(el.getAttribute('data-unit-uid')); break;
       case 'hq': handleHQClick(Number(el.getAttribute('data-hq-player'))); break;
       case 'cast-order': castSelectedOrder(); break;
-      case 'cancel-selection': clearSelection(); render(); break;
+      case 'cancel-selection': clearSelection(); refreshSelectionUI(); break;
       case 'end-turn': endHumanTurn(); break;
       case 'surrender': if (!isInteractive()) return; App.overlay = 'surrender'; render(); break;
       case 'confirm-surrender':
@@ -1453,7 +1522,7 @@
       if (App.overlay === 'rules' || App.overlay === 'deck' || App.overlay === 'surrender' || App.overlay === 'settings') {
         App.overlay = null; render(); return;
       }
-      if (App.selectedCardUid || App.selectedUnitUid) { clearSelection(); render(); }
+      if (App.selectedCardUid || App.selectedUnitUid) { clearSelection(); refreshSelectionUI(); }
       return;
     }
     if ((event.key === 'e' || event.key === 'E') && !App.overlay && !App.busy && !App.aiRunning && App.screen === 'battle') {

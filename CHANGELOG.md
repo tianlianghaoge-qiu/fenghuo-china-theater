@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.1] - 2026-12-13
+
+### Fixed
+
+- Selecting a hand card no longer rebuilds the board, removing the field-card flicker.
+- Selection now updates hand state, valid deploy slots, target highlights and the action prompt in place.
+- Card hover/selection radial motion remains smooth while board DOM is preserved.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
