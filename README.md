@@ -19,7 +19,7 @@
 
 ### 便携版
 
-从 [GitHub Releases](https://github.com/tianlianghaoge-qiu/fenghuo-china-theater/releases/latest) 下载 `烽火桌面版.zip`，解压后双击 `Fenghuo.exe`。
+从 [GitHub Releases](https://github.com/tianlianghaoge-qiu/fenghuo-china-theater/releases/latest) 下载 `fenghuo-china-theater-v0.1.0.zip`，解压后双击 `Fenghuo.exe`。
 
 本地构建时也可运行：
 
