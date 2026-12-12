@@ -1,0 +1,427 @@
+[
+ {
+  "id": "ccp_militia",
+  "name": "民兵",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "guerrilla"
+  ]
+ },
+ {
+  "id": "ccp_eighth",
+  "name": "八路军战士",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "ccp_guerrilla",
+  "name": "游击小队",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "stealth"
+  ]
+ },
+ {
+  "id": "ccp_mountain",
+  "name": "山地连",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "mountain"
+  ]
+ },
+ {
+  "id": "ccp_saboteur",
+  "name": "爆破组",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "ccp_cavalry",
+  "name": "骑兵侦察队",
+  "type": "cavalry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "charge"
+  ]
+ },
+ {
+  "id": "ccp_behind",
+  "name": "敌后武工队",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "stealth"
+  ]
+ },
+ {
+  "id": "ccp_ambush",
+  "name": "平型关伏击",
+  "type": "order",
+  "faction": "ccp",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "ccp_hundred",
+  "name": "百团大战",
+  "type": "order",
+  "faction": "ccp",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "ccp_support",
+  "name": "群众支援",
+  "type": "order",
+  "faction": "ccp",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "kmt_infantry",
+  "name": "中央军步兵",
+  "type": "infantry",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "kmt_tax",
+  "name": "税警总团",
+  "type": "infantry",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": [
+   "taunt"
+  ]
+ },
+ {
+  "id": "kmt_german",
+  "name": "德械师",
+  "type": "infantry",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "kmt_atgun",
+  "name": "战防炮连",
+  "type": "artillery",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": [
+   "bombard"
+  ]
+ },
+ {
+  "id": "kmt_howitzer",
+  "name": "山炮营",
+  "type": "artillery",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": [
+   "bombard"
+  ]
+ },
+ {
+  "id": "kmt_cavalry",
+  "name": "骑兵旅",
+  "type": "cavalry",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": [
+   "charge"
+  ]
+ },
+ {
+  "id": "kmt_death",
+  "name": "敢死队",
+  "type": "infantry",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": [
+   "charge"
+  ]
+ },
+ {
+  "id": "kmt_fortify",
+  "name": "碉堡工事",
+  "type": "order",
+  "faction": "kmt",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "kmt_songhu",
+  "name": "淞沪会战",
+  "type": "order",
+  "faction": "kmt",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "kmt_supply",
+  "name": "美械补给",
+  "type": "order",
+  "faction": "kmt",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "jp_infantry",
+  "name": "派遣军步兵",
+  "type": "infantry",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "jp_elite",
+  "name": "关东军精锐",
+  "type": "infantry",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "jp_tank97",
+  "name": "九七式战车",
+  "type": "armor",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "jp_brigade",
+  "name": "独立混成旅团",
+  "type": "infantry",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "jp_gun",
+  "name": "山炮队",
+  "type": "artillery",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": [
+   "bombard"
+  ]
+ },
+ {
+  "id": "jp_rail",
+  "name": "铁道机动队",
+  "type": "infantry",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": [
+   "rail"
+  ]
+ },
+ {
+  "id": "jp_marines",
+  "name": "特别陆战队",
+  "type": "infantry",
+  "faction": "japan",
+  "kind": "unit",
+  "keywords": [
+   "charge"
+  ]
+ },
+ {
+  "id": "jp_air",
+  "name": "航空支援",
+  "type": "order",
+  "faction": "japan",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "jp_order",
+  "name": "大本营令",
+  "type": "order",
+  "faction": "japan",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "jp_sweep",
+  "name": "扫荡作战",
+  "type": "order",
+  "faction": "japan",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "kmt_ally_infantry",
+  "name": "中央军援兵",
+  "type": "infantry",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "kmt_ally_gun",
+  "name": "山炮支援",
+  "type": "artillery",
+  "faction": "kmt",
+  "kind": "unit",
+  "keywords": [
+   "bombard"
+  ]
+ },
+ {
+  "id": "kmt_ally_order",
+  "name": "统一战线",
+  "type": "order",
+  "faction": "kmt",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "soviet_ally_air",
+  "name": "志愿航空队",
+  "type": "order",
+  "faction": "soviet",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "soviet_ally_t26",
+  "name": "T-26 坦克",
+  "type": "armor",
+  "faction": "soviet",
+  "kind": "unit",
+  "keywords": [
+   "charge"
+  ]
+ },
+ {
+  "id": "soviet_ally_aid",
+  "name": "国际援助",
+  "type": "order",
+  "faction": "soviet",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "ccp_ally_guerrilla",
+  "name": "游击队",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "stealth"
+  ]
+ },
+ {
+  "id": "ccp_ally_sabotage",
+  "name": "破袭铁路",
+  "type": "order",
+  "faction": "ccp",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "ccp_ally_mountain",
+  "name": "山地游击队",
+  "type": "infantry",
+  "faction": "ccp",
+  "kind": "unit",
+  "keywords": [
+   "guerrilla"
+  ]
+ },
+ {
+  "id": "usa_ally_air",
+  "name": "飞虎队空袭",
+  "type": "order",
+  "faction": "usa",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "usa_ally_infantry",
+  "name": "美械步兵",
+  "type": "infantry",
+  "faction": "usa",
+  "kind": "unit",
+  "keywords": []
+ },
+ {
+  "id": "usa_ally_lease",
+  "name": "租借物资",
+  "type": "order",
+  "faction": "usa",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "mk_ally_infantry",
+  "name": "满洲国步兵",
+  "type": "infantry",
+  "faction": "manchukuo",
+  "kind": "unit",
+  "keywords": [
+   "puppet"
+  ]
+ },
+ {
+  "id": "mk_ally_rail",
+  "name": "铁路警备队",
+  "type": "infantry",
+  "faction": "manchukuo",
+  "kind": "unit",
+  "keywords": [
+   "puppet",
+   "rail"
+  ]
+ },
+ {
+  "id": "mk_ally_order",
+  "name": "协和动员",
+  "type": "order",
+  "faction": "manchukuo",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "germany_ally_advisor",
+  "name": "德国顾问",
+  "type": "order",
+  "faction": "germany",
+  "kind": "order",
+  "keywords": []
+ },
+ {
+  "id": "germany_ally_88",
+  "name": "88 毫米炮",
+  "type": "artillery",
+  "faction": "germany",
+  "kind": "unit",
+  "keywords": [
+   "bombard"
+  ]
+ },
+ {
+  "id": "germany_ally_armor",
+  "name": "装甲顾问",
+  "type": "armor",
+  "faction": "germany",
+  "kind": "unit",
+  "keywords": []
+ }
+]

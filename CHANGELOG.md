@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## [0.1.0] - 2026-12-13
+
+### Added
+
+- China theater mode with 3 main nations, 6 ally pools, commanders and terrain.
+- 48 original procedural card illustrations.
+- Real card foley audio (CC0) and per-card dealing sounds.
+- 60 FPS card motion, fan hand layout, radial hover/select animation.
+- Text-only turn transition that preserves the battlefield.
+- Scalable card pack registry, card/deck separation and 39-card deck recipes.
+- Windows WinForms + WebView2 desktop shell and portable package.
+- Node test suite covering west and China rules, AI and card packs.
+
+### Changed
+
+- Battle UI now uses a collapsible/resizable battle log and no fixed right rail.
+- Player-visible interface text is Chinese only.
+- Card information appears only in a floating hover panel.
+- Card faces and HUD elements enlarged for readability.

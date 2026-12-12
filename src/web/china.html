@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12100d">
+  <meta name="description" content="烽火 · 中国战场：受中国抗战卡牌设计文档启发的单机战术卡牌原型。HQ 12、警戒区、预备/前线、地形三主国。">
+  <title>烽火 · 中国战场 — 1937—1945</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/china.css">
+</head>
+<body class="china-theme">
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-infantry" viewBox="0 0 64 64">
+        <path d="M18 26c0-8 6-14 14-14s14 6 14 14v3H18z"/>
+        <path d="M13 31h38v4H13z"/>
+        <path d="M24 37h16l5 21H19z"/>
+        <path d="M42 37l6-16 4 2-6 16z"/>
+      </symbol>
+      <symbol id="i-cavalry" viewBox="0 0 64 64">
+        <path d="M19 55l5-22c1-6 5-10 11-11l9-2 4-8 5 3-3 8 7 4c4 2 5 6 5 11v17h-7V38l-7-2-4 19h-8l5-22-3 1-5 21z"/>
+        <path d="M38 15l7-7 4 3-4 6z"/>
+        <circle cx="45" cy="15" r="2" fill="#12100d"/>
+      </symbol>
+      <symbol id="i-tank" viewBox="0 0 64 64">
+        <path d="M7 40h43l7 9H5z"/>
+        <path d="M20 27h19v13H20z"/>
+        <path d="M37 31h22v5H37z"/>
+        <circle cx="17" cy="51" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="33" cy="51" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="49" cy="51" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-artillery" viewBox="0 0 64 64">
+        <path d="M7 48h50v6H7z"/>
+        <path d="M27 44l18-27 7 4-18 27z"/>
+        <circle cx="20" cy="45" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="48" cy="47" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M7 54h20M42 54h15"/>
+      </symbol>
+      <symbol id="i-order" viewBox="0 0 64 64">
+        <path d="M14 7h26l10 10v40H14z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M40 7v10h10" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M22 30h20M22 38h20M22 46h12" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-hq" viewBox="0 0 64 64">
+        <path d="M32 5l22 8v19c0 14-10 22-22 27C20 54 10 46 10 32V13z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M32 19l4 9h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z"/>
+      </symbol>
+      <symbol id="i-sword" viewBox="0 0 64 64">
+        <path d="M43 7l14 4-23 23-4-4z"/>
+        <path d="M30 33l7 7-8 8-3-3z"/>
+        <path d="M21 39l8 8-10 10-8-8z"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 64 64">
+        <path d="M32 6l22 8v17c0 14-9 23-22 27C19 54 10 45 10 31V14z" fill="none" stroke="currentColor" stroke-width="4"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 64 64">
+        <path d="M36 4L12 36h16L26 60l26-34H36z"/>
+      </symbol>
+      <symbol id="i-skull" viewBox="0 0 64 64">
+        <path d="M32 6c-13 0-22 9-22 22 0 8 4 13 9 17v8h26v-8c5-4 9-9 9-17C54 15 45 6 32 6z"/>
+        <circle cx="24" cy="29" r="4" fill="#12100d"/><circle cx="40" cy="29" r="4" fill="#12100d"/>
+        <path d="M26 40h12l-2 6h-8z" fill="#12100d"/>
+      </symbol>
+      <symbol id="i-crosshair" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M32 6v14M32 44v14M6 32h14M44 32h14" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="32" cy="32" r="3"/>
+      </symbol>
+      <symbol id="i-kredit" viewBox="0 0 64 64">
+        <path d="M32 4L58 32 32 60 6 32z" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M32 17l15 15-15 15-15-15z" opacity=".55"/>
+      </symbol>
+      <symbol id="i-deck" viewBox="0 0 64 64">
+        <rect x="18" y="7" width="28" height="44" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M12 14v41h28M24 14h28v41H24" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-hand" viewBox="0 0 64 64">
+        <path d="M20 45V20a4 4 0 018 0v14-20a4 4 0 018 0v20-14a4 4 0 018 0v24c0 12-8 19-18 19-7 0-12-3-16-9l-8-12a4 4 0 016-5z" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-rules" viewBox="0 0 64 64">
+        <path d="M16 7h32v50H16z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M24 20h16M24 29h16M24 38h10" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 64 64">
+        <path d="M10 25h12l14-12v38L22 39H10z"/>
+        <path d="M43 23c4 5 4 13 0 18M50 16c8 9 8 23 0 32" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 64 64">
+        <path d="M10 25h12l14-12v38L22 39H10z"/>
+        <path d="M42 25l14 14M56 25L42 39" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 64 64">
+        <path d="M14 14l36 36M50 14L14 50" fill="none" stroke="currentColor" stroke-width="4"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 64 64">
+        <path d="M14 7v50" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M16 10h34l-8 11 8 11H16z"/>
+      </symbol>
+      <symbol id="i-scroll" viewBox="0 0 64 64">
+        <path d="M15 11h34v42H15z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M22 21h20M22 29h20M22 37h20M22 45h12" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 64 64">
+        <path d="M16 24l16 16 16-16" fill="none" stroke="currentColor" stroke-width="4"/>
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 64 64">
+        <path d="M27 7h10l2 8 7 4 8-2 5 9-6 6v8l6 6-5 9-8-2-7 4-2 8H27l-2-8-7-4-8 2-5-9 6-6v-8l-6-6 5-9 8 2 7-4z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 64 64">
+        <path d="M8 25h12l14-12v38L20 39H8z"/>
+        <path d="M42 24c4 4 4 12 0 16M49 17c9 8 9 22 0 30" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 64 64">
+        <path d="M8 8h20v5H13v15H8zM36 8h20v20h-5V13H36zM8 36h5v15h15v5H8zM51 36h5v20H36v-5h15z"/>
+      </symbol>
+      <symbol id="i-desktop" viewBox="0 0 64 64">
+        <rect x="8" y="12" width="48" height="32" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M24 54h16M32 44v10" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-mountain" viewBox="0 0 64 64">
+        <path d="M4 52L22 16l10 16 7-11 21 31z" fill="currentColor" opacity=".9"/>
+        <path d="M17 26l5-10 7 12-5 7z" fill="#f0e4cb" opacity=".45"/>
+      </symbol>
+      <symbol id="i-city" viewBox="0 0 64 64">
+        <path d="M8 54V30h10v24M18 54V20h12v34M30 54V36h9v18M39 54V14h10v40M49 54V26h8v28" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M22 26h4M22 32h4M43 20h3M43 26h3M43 32h3" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="i-river" viewBox="0 0 64 64">
+        <path d="M4 22c8-8 14 8 22 0s14 8 22 0 8 0 12-2M4 34c8-8 14 8 22 0s14 8 22 0 8 0 12-2M4 46c8-8 14 8 22 0s14 8 22 0 8 0 12-2" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-rail" viewBox="0 0 64 64">
+        <path d="M12 6v52M52 6v52M8 18h48M8 32h48M8 46h48" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M22 10l-4 10M42 10l-4 10M22 26l-4 10M42 26l-4 10M22 42l-4 10M42 42l-4 10" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="i-industry" viewBox="0 0 64 64">
+        <path d="M6 54V36l12 6V28l12 8V22l12 8V12h10v42z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M42 24h12M42 32h12M42 40h12" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="i-plain" viewBox="0 0 64 64">
+        <path d="M3 48c10-8 16 4 25-2s13 4 20-1 7 1 13-1M3 34c10-8 16 4 25-2s13 4 20-1 7 1 13-1M3 20c10-8 16 4 25-2s13 4 20-1 7 1 13-1" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 64 64">
+        <path d="M32 4l4 20 20 4-20 4-4 20-4-20-20-4 20-4z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="china-app"></div>
+  <div id="overlay-root"></div>
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="banner-layer" aria-hidden="true"></div>
+  <div id="toast-layer" aria-live="polite"></div>
+  <div id="tooltip" role="tooltip"></div>
+  <div id="card-hover-layer" aria-live="polite"></div>
+
+  <script src="js/china/cards/manifest.js"></script>
+  <script src="js/china/cards/load.js"></script>
+  <script src="js/china/data.js" defer></script>
+  <script src="js/china/engine.js" defer></script>
+  <script src="js/china/ai.js" defer></script>
+  <script src="js/china/motion.js" defer></script>
+  <script src="js/china/audio.js" defer></script>
+  <script src="js/china/ui-constants.js" defer></script>
+  <script src="js/china/card-hover.js" defer></script>
+  <script src="js/china/ui.js" defer></script>
+</body>
+</html>

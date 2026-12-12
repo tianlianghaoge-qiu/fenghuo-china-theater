@@ -1,0 +1,36 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+gh-token*
+.github-token*
+
+# Evaluator / QA artifacts
+.chrome-profile*/
+tmp/
+test-results/
+coverage/
+
+# Build outputs
+dist/
+src/desktop/game/
+src/desktop/Fenghuo.exe
+src/desktop/烽火.exe
+src/desktop/*.dll
+src/desktop/*.pdb
+src/desktop/obj/
+src/desktop/bin/
+*.zip
+*.log

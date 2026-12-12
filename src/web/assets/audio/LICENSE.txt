@@ -1,0 +1,28 @@
+Card Foley samples — CC0 1.0 Universal
+=====================================
+
+The six MP3 files in this folder are real card/table foley samples sourced
+from Soundinator (soundinator.net), which releases every sound under CC0 1.0.
+No attribution is required; source links are kept for provenance.
+
+shuffle.mp3          https://soundinator.net/s/shuffle-de3c5e
+shuffle_long.mp3     https://soundinator.net/s/card-shuffle-b1bdbc
+deal.mp3             https://soundinator.net/s/card-place-1-b846f9
+play.mp3             https://soundinator.net/s/playcard-5b61bf
+slide.mp3            https://soundinator.net/s/card-slide-6-2f397e
+place_sharp.mp3      https://soundinator.net/s/sharp-card-place-c054dc
+
+Original source noted by Soundinator: "Card Game sounds" by HaelDB on
+OpenGameArt, dedicated to the public domain (CC0).
+
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The game layers these samples with Web Audio gain, pitch, pan and a small
+synthetic room reverb. The samples are not redistributed as a standalone
+sound pack; they are part of this project's card-action audio.
+
+Card illustrations
+------------------
+All 48 card illustrations in assets/cards/ are procedurally generated original
+artwork (see tools/generate_card_art.py). No external images are used.

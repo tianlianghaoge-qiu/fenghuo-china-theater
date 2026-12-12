@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible game or build problem
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch ...
+        2. Play ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Windows 11 / desktop build / 1494x863
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or screenshots
+      description: Do not include tokens or personal data.

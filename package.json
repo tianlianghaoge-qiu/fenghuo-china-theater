@@ -1,0 +1,22 @@
+{
+  "name": "fenghuo-china-theater",
+  "version": "0.1.0",
+  "private": true,
+  "description": "烽火 · 中国战场：单机二战中国战场卡牌战术游戏",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tianlianghaoge-qiu/fenghuo-china-theater.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/engine.test.js tests/ai.test.js tests/china-engine.test.js tests/china-ai.test.js tests/china-cardpacks.test.js",
+    "test:watch": "node --test --watch tests/engine.test.js tests/ai.test.js tests/china-engine.test.js tests/china-ai.test.js tests/china-cardpacks.test.js",
+    "serve": "python -m http.server 8000 --directory src/web",
+    "build:desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File src/desktop/build.ps1",
+    "package:desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-portable.ps1",
+    "generate:art": "python tools/generate_card_art.py"
+  }
+}
