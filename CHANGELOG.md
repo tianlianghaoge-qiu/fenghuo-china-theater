@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.4] - 2026-12-13
+
+### Fixed
+
+- Selected faction/ally/commander rows no longer translate, so their rectangular
+  frames stay exactly aligned with the list container.
+- Menu option entrance uses opacity instead of horizontal offset to avoid
+  transient border misalignment.
+- Selection remains animated via background, inset border and emblem pulse.
+
 ## [0.1.3] - 2026-12-13
 
 ### Added
