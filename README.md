@@ -12,6 +12,8 @@
 - **完整单机 AI**：部署、推进、攻击、指令与地形判断，不依赖服务器。
 - **60 帧动效**：飞牌、攻击、伤害、扇形手牌、半径突出、回合跳字。
 - **战报动效**：新步骤逐条滑入，自动平滑跟随到底部。
+- **菜单动效**：阵营/盟国/将领切换使用局部子树动画，不重建整屏。
+- **零突兀转场规范**：屏幕、弹层、日志、选中态都有统一动画标准。
 - **卡牌音效**：CC0 卡牌 Foley，逐张发牌声与动作音效。
 - **可扩展卡池**：卡池与卡组配方分离，支持后续扩展到 400 张以上卡牌。
 - **桌面交付**：WinForms + WebView2，无浏览器地址栏，完全离线。
@@ -20,7 +22,7 @@
 
 ### 便携版
 
-从 [GitHub Releases](https://github.com/tianlianghaoge-qiu/fenghuo-china-theater/releases/latest) 下载 `fenghuo-china-theater-v0.1.2.zip`，解压后双击 `Fenghuo.exe`。
+从 [GitHub Releases](https://github.com/tianlianghaoge-qiu/fenghuo-china-theater/releases/latest) 下载 `fenghuo-china-theater-v0.1.3.zip`，解压后双击 `Fenghuo.exe`。
 
 本地构建时也可运行：
 
@@ -126,6 +128,8 @@ python tools/generate_card_art.py
 - [卡池、扩展包与 400 张架构](docs/CARD_PACKS.md)
 - [UI 架构与模块职责](docs/UI_ARCHITECTURE.md)
 - [界面截图](docs/SCREENSHOTS.md)
+- [动画与转场标准](docs/ANIMATION_STANDARD.md)
+- [DeepSeek 提示词](docs/DEEPSEEK_PROMPTS.md)
 - [卡包编写说明](src/web/js/china/cards/README.md)
 - [更新日志](CHANGELOG.md)
 

@@ -39,6 +39,8 @@
     lastLogLength: 0,
     logNewCount: 0,
     battleEpoch: Date.now(),
+    lastRenderedScreen: null,
+    enterScreen: true,
     logOpen: true,
     logWidth: 232,
     logResizing: false,
@@ -281,14 +283,14 @@
     App.selectedDeckId = null;
   }
 
-  function renderMenu() {
+  function renderMenu(detached) {
     var faction = DATA.FACTIONS[App.selectedFaction];
     var ally = allyMeta(App.selectedAlly);
     var cmd = commanderMeta(App.selectedCommander);
     var factionOptions = DATA.FACTION_ORDER.map(function (id) {
       var f = DATA.FACTIONS[id];
       return '<button type="button" class="nation-option ' + (id === App.selectedFaction ? 'is-selected' : '') + '"' +
-        ' data-action="select-faction" data-faction="' + id + '" style="' + nationVars(id) + '">' +
+        ' data-action="select-faction" data-faction="' + id + '" aria-pressed="' + (id === App.selectedFaction ? 'true' : 'false') + '" style="' + nationVars(id) + '">' +
         emblem(id) +
         '<span class="nation-option-main"><span class="nation-option-title">' + esc(f.name) + '</span>' +
         '<span class="nation-option-sub">' + esc(f.style) + ' · ' + esc(f.full) + '</span></span>' +
@@ -308,7 +310,7 @@
         '<p>' + esc(c.passiveText) + '</p>' +
       '</button>';
     }).join('');
-    return '<div class="screen menu-screen china-menu menu-enter" data-faction="' + esc(faction.id) + '">' +
+    return '<div class="screen menu-screen china-menu' + (!detached && App.enterScreen ? ' menu-enter' : '') + '" data-faction="' + esc(faction.id) + '">' +
       '<div class="menu-ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
       '<div class="menu-top">' +
         '<div class="menu-brand"><span class="menu-brand-mark" aria-hidden="true"></span><span class="menu-brand-word">烽火 <em>中国战场</em></span>' +
@@ -372,6 +374,81 @@
         '<span>三主国 · 六盟国 · ' + DATA.cardPoolSize() + ' 张卡牌 · 单机对战</span>' +
       '</footer>' +
     '</div>';
+  }
+
+
+
+  /* 主菜单选择只更新局部子树，避免整屏重建和闪烁。 */
+  function refreshMenuUI(kind, pickedId) {
+    var current = document.querySelector('.menu-screen');
+    if (!current) { render(); return; }
+    var holder = document.createElement('div');
+    holder.innerHTML = renderMenu(true);
+    var next = holder.firstElementChild;
+    if (!next) return;
+
+    var faction = DATA.FACTIONS[App.selectedFaction];
+    current.setAttribute('data-faction', faction.id);
+
+    function setOptionState(selector, dataName, selectedValue) {
+      current.querySelectorAll(selector).forEach(function (el) {
+        var on = el.getAttribute(dataName) === selectedValue;
+        el.classList.toggle('is-selected', on);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    setOptionState('.nation-option', 'data-faction', App.selectedFaction);
+    setOptionState('.china-ally-option', 'data-ally', App.selectedAlly);
+    setOptionState('.china-commander-option', 'data-commander', App.selectedCommander);
+
+    function replaceSection(selector, animation, stagger) {
+      var old = current.querySelector(selector);
+      var fresh = next.querySelector(selector);
+      if (!old || !fresh) return;
+      old.replaceWith(fresh);
+      if (animation) {
+        fresh.classList.add(animation);
+        if (stagger) {
+          Array.prototype.forEach.call(fresh.children, function (child, i) {
+            child.style.setProperty('--menu-i', i);
+          });
+          fresh.classList.add('is-menu-stagger');
+        }
+        setTimeout(function () {
+          fresh.classList.remove(animation);
+          fresh.classList.remove('is-menu-stagger');
+          Array.prototype.forEach.call(fresh.children, function (child) { child.style.removeProperty('--menu-i'); });
+        }, 460);
+      }
+    }
+
+    if (kind === 'faction') {
+      replaceSection('.china-ally-list', 'is-menu-fade', true);
+      replaceSection('.china-commander-list', 'is-menu-fade', true);
+      replaceSection('.hero-watermark', 'is-menu-fade');
+    }
+    if (kind === 'faction' || kind === 'ally') {
+      replaceSection('.china-deck-select', 'is-menu-fade');
+    }
+    if (kind === 'faction' || kind === 'ally' || kind === 'commander') {
+      replaceSection('.hero-selected-line', 'is-menu-fade');
+      replaceSection('.china-brief', 'is-menu-fade');
+    }
+
+    if (pickedId) {
+      var picked = null;
+      var attrs = { faction: ['data-faction', pickedId], ally: ['data-ally', pickedId], commander: ['data-commander', pickedId] };
+      var info = attrs[kind];
+      if (info) {
+        current.querySelectorAll('[data-action="select-' + (kind === 'commander' ? 'commander' : kind) + '"]').forEach(function (el) {
+          if (el.getAttribute(info[0]) === info[1]) picked = el;
+        });
+      }
+      if (picked) {
+        picked.classList.add('is-picked');
+        setTimeout(function () { picked.classList.remove('is-picked'); }, 520);
+      }
+    }
   }
 
   /* ───────────────────────── 战场渲染 ───────────────────────── */
@@ -829,7 +906,7 @@
 
   function renderBattle() {
     var ctx = buildContext();
-    return '<div class="screen battle-screen china-battle">' +
+    return '<div class="screen battle-screen china-battle' + (App.enterScreen ? ' screen-enter' : '') + '">' +
       renderTopbar() +
       '<div class="battle-layout' + (App.logOpen ? '' : ' is-log-collapsed') + '" style="--log-w:' + App.logWidth + 'px">' +
         renderLogRail() +
@@ -925,6 +1002,8 @@
   function render() {
     if (!els.app) return;
     hideCardHover();
+    App.enterScreen = App.screen !== App.lastRenderedScreen;
+    App.lastRenderedScreen = App.screen;
     if (App.screen === 'battle' && App.game) els.app.innerHTML = renderBattle();
     else els.app.innerHTML = renderMenu();
     renderOverlay();
@@ -991,7 +1070,8 @@
     App.selectedCardUid = null;
     App.selectedUnitUid = null;
     App.hoverInfo = null;
-    render();
+    // 首个 AI 回合紧接着战场入场动画，不要立刻重建屏幕打断转场。
+    if (!App.enterScreen) render();
     var wait = Math.max(520, (App.turnBannerUntil || 0) - performance.now() + 100);
     delay(wait).then(function () { return runAITurn(); });
   }
@@ -1304,7 +1384,7 @@
     if (!DATA.FACTIONS[id]) return;
     setFactionDefaults(id);
     Sound.play('select');
-    render();
+    refreshMenuUI('faction', id);
   }
 
   function handleAlly(id) {
@@ -1312,7 +1392,7 @@
     App.selectedAlly = id;
     App.selectedDeckId = null;
     Sound.play('select');
-    render();
+    refreshMenuUI('ally', id);
   }
 
   function handleCommander(id) {
@@ -1320,7 +1400,7 @@
     if (!c || c.faction !== App.selectedFaction) return;
     App.selectedCommander = id;
     Sound.play('select');
-    render();
+    refreshMenuUI('commander', id);
   }
 
   function handleCardSelect(uid) {
@@ -1474,6 +1554,38 @@
     });
   }
 
+  function closeOverlayAnimated() {
+    if (App.overlay === 'gameover') return;
+    var root = document.querySelector('.overlay-root');
+    if (!root || (Motion && Motion.reduced)) { App.overlay = null; render(); return; }
+    if (root.classList.contains('is-closing')) return;
+    root.classList.add('is-closing');
+    setTimeout(function () {
+      if (!root.isConnected) return;
+      App.overlay = null;
+      render();
+    }, 180);
+  }
+
+  function updateSoundUI() {
+    document.querySelectorAll('[data-action="toggle-sound"]').forEach(function (btn) {
+      if (btn.classList.contains('setting-switch')) {
+        btn.classList.toggle('is-on', App.soundOn);
+        var em = btn.querySelector('em');
+        if (em) em.textContent = App.soundOn ? '开' : '关';
+        return;
+      }
+      var label = App.soundOn ? '音效开' : '音效关';
+      var iconName = App.soundOn ? 'i-volume' : 'i-mute';
+      if (btn.classList.contains('btn-ghost')) {
+        btn.innerHTML = icon(iconName) + ' ' + label;
+      } else {
+        btn.innerHTML = icon(iconName);
+        btn.setAttribute('aria-label', label);
+      }
+    });
+  }
+
   function handleAction(el) {
     var action = el.getAttribute('data-action');
     switch (action) {
@@ -1491,13 +1603,12 @@
         App.deckViewerFaction = App.selectedFaction;
         App.overlay = 'deck'; render(); break;
       case 'close-overlay':
-        if (App.overlay === 'gameover') return;
-        App.overlay = null; render(); break;
+        closeOverlayAnimated(); break;
       case 'toggle-sound':
         App.soundOn = !App.soundOn;
         if (Audio) Audio.setMuted(!App.soundOn);
         if (App.soundOn) { Sound.ensure(); Sound.play('click'); }
-        render(); break;
+        updateSoundUI(); break;
       case 'toggle-log':
         toggleLogPanel(); break;
       case 'toggle-voice':
@@ -1568,7 +1679,7 @@
     }
     if (event.key === 'Escape') {
       if (App.overlay === 'rules' || App.overlay === 'deck' || App.overlay === 'surrender' || App.overlay === 'settings') {
-        App.overlay = null; render(); return;
+        closeOverlayAnimated(); return;
       }
       if (App.selectedCardUid || App.selectedUnitUid) { clearSelection(); refreshSelectionUI(); }
       return;
@@ -1872,7 +1983,7 @@
     if (el.getAttribute('data-action') === 'select-deck') {
       App.selectedDeckId = (el.value && DATA.DECKS[el.value]) ? el.value : null;
       Sound.play('hover');
-      render();
+      refreshMenuUI('deck');
     }
   }
 

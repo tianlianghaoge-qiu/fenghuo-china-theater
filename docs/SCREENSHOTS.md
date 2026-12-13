@@ -4,6 +4,10 @@
 
 ![Main menu](screenshots/desktop_menu.png)
 
+### Faction selected
+
+![Faction selected](screenshots/menu_faction_select.png)
+
 ## Battle UI
 
 ![Battle UI](screenshots/desktop_window.png)

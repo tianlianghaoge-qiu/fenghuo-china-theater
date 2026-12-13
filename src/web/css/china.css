@@ -2396,3 +2396,60 @@ html.reduce-motion .china-battle .log-entry.is-new::before { animation: none; }
 
 /* 重绘时延续 ready 呼吸相位，避免整块牌桌重建造成亮度闪烁 */
 .unit-card.is-ready::before { animation-delay: var(--ready-delay, 0s); }
+
+/* ── 主菜单选择：局部动画，不重建整屏 ────────────────────── */
+.china-menu .nation-option {
+  transition: background .18s, color .18s, transform .22s cubic-bezier(.16,.84,.24,1), box-shadow .22s, border-color .22s;
+}
+.china-menu .nation-option.is-selected { transform: translate3d(4px, 0, 0); }
+.china-menu .nation-option.is-picked .nation-emblem {
+  animation: nation-pick .5s cubic-bezier(.16,.84,.24,1) both;
+}
+.china-menu .china-ally-option,
+.china-menu .china-commander-option {
+  transition: border-color .2s, background .2s, transform .22s cubic-bezier(.16,.84,.24,1), box-shadow .22s;
+}
+.china-menu .china-ally-option.is-selected,
+.china-menu .china-commander-option.is-selected {
+  transform: translate3d(3px, 0, 0);
+  box-shadow: 0 0 0 1px rgba(201,166,107,.18), 0 6px 18px rgba(0,0,0,.16);
+}
+.china-menu .is-menu-fade { animation: menu-section-in .28s cubic-bezier(.16,.84,.24,1) both; }
+.china-menu .is-menu-stagger > * {
+  animation: menu-option-in .26s cubic-bezier(.16,.84,.24,1) both;
+  animation-delay: calc(var(--menu-i, 0) * 38ms);
+}
+@keyframes menu-section-in {
+  from { opacity: 0; transform: translate3d(0, 9px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes menu-option-in {
+  from { opacity: 0; transform: translate3d(-9px, 3px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes nation-pick {
+  0% { transform: scale(.72) rotate(-8deg); filter: brightness(1.5); }
+  55% { transform: scale(1.12) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); filter: none; }
+}
+
+/* 屏幕切换：只播放一次，局部刷新不会重播 */
+.china-battle.screen-enter { animation: screen-enter .36s cubic-bezier(.16,.84,.24,1) both; }
+@keyframes screen-enter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+html.reduce-motion .china-menu .is-menu-fade,
+html.reduce-motion .china-menu .is-menu-stagger > *,
+html.reduce-motion .china-menu .nation-option.is-picked .nation-emblem,
+html.reduce-motion .china-battle.screen-enter { animation: none; }
+
+/* 弹层关闭：先淡出/下沉，再移除 */
+.overlay-root.is-closing { pointer-events: none; }
+.overlay-root.is-closing .modal-backdrop { animation: modal-backdrop-out .18s ease-in both; }
+.overlay-root.is-closing .modal { animation: modal-out .18s ease-in both; }
+@keyframes modal-backdrop-out { to { opacity: 0; } }
+@keyframes modal-out { to { opacity: 0; transform: translate3d(0, 10px, 0) scale(.985); } }
+html.reduce-motion .overlay-root.is-closing .modal-backdrop,
+html.reduce-motion .overlay-root.is-closing .modal { animation-duration: .01s; }

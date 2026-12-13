@@ -18,6 +18,8 @@
 | `src/web/js/china/ui.js` | 页面状态机、渲染、事件、战斗流程协调 |
 | `src/web/js/china/cards/` | 扩展卡包与清单 |
 
+主菜单选择使用 `refreshMenuUI()` 局部替换子树；屏幕切换使用 `App.enterScreen`，只在屏幕真正变化时播放一次。
+
 脚本顺序（`src/web/china.html`）：
 
 ```text

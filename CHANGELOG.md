@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.3] - 2026-12-13
+
+### Added
+
+- Animated main-menu faction/ally/commander selection with local subtree swaps.
+- One-shot screen transition for menu → battle and battle → menu.
+- Modal exit animation and local sound-toggle refresh.
+- Project animation standard and reusable DeepSeek prompts.
+
+### Fixed
+
+- Faction selection no longer re-renders the whole menu, removing the flash.
+- Menu helper panels no longer replay the full menu entrance animation.
+- Toggling sound inside Settings no longer recreates the modal.
+
 ## [0.1.2] - 2026-12-13
 
 ### Added
