@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.2] - 2026-12-13
+
+### Added
+
+- New battle-log entries slide/fade in with staggered timing.
+- Log tail auto-scrolls smoothly when new steps arrive.
+
+### Fixed
+
+- Log collapse/expand no longer triggers a full battlefield render.
+- Ready-unit glow keeps its animation phase across unavoidable board rerenders.
+- Moved the log animation styles into `src/web/css/china.css` after the source-tree migration.
+
 ## [0.1.1] - 2026-12-13
 
 ### Fixed

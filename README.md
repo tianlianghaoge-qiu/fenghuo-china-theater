@@ -11,6 +11,7 @@
 - **原创卡池**：48 张核心卡，全部配备程序化生成的独立卡面插画。
 - **完整单机 AI**：部署、推进、攻击、指令与地形判断，不依赖服务器。
 - **60 帧动效**：飞牌、攻击、伤害、扇形手牌、半径突出、回合跳字。
+- **战报动效**：新步骤逐条滑入，自动平滑跟随到底部。
 - **卡牌音效**：CC0 卡牌 Foley，逐张发牌声与动作音效。
 - **可扩展卡池**：卡池与卡组配方分离，支持后续扩展到 400 张以上卡牌。
 - **桌面交付**：WinForms + WebView2，无浏览器地址栏，完全离线。
@@ -19,7 +20,7 @@
 
 ### 便携版
 
-从 [GitHub Releases](https://github.com/tianlianghaoge-qiu/fenghuo-china-theater/releases/latest) 下载 `fenghuo-china-theater-v0.1.1.zip`，解压后双击 `Fenghuo.exe`。
+从 [GitHub Releases](https://github.com/tianlianghaoge-qiu/fenghuo-china-theater/releases/latest) 下载 `fenghuo-china-theater-v0.1.2.zip`，解压后双击 `Fenghuo.exe`。
 
 本地构建时也可运行：
 

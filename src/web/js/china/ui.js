@@ -36,6 +36,9 @@
     deckViewerFaction: null,
     lastHandUids: [],
     lastSelectedHandUid: null,
+    lastLogLength: 0,
+    logNewCount: 0,
+    battleEpoch: Date.now(),
     logOpen: true,
     logWidth: 232,
     logResizing: false,
@@ -167,6 +170,15 @@
 
   /* ───────────────────────── 卡牌渲染 ───────────────────────── */
 
+  function cardStyleVars(def, unit) {
+    var style = nationVars(def.faction);
+    if (unit && unit.ready) {
+      var phase = (Date.now() - (App.battleEpoch || Date.now())) % 2800;
+      style += '--ready-delay:-' + phase + 'ms;';
+    }
+    return style;
+  }
+
   function cardMarkup(def, opts) {
     opts = opts || {};
     var unit = opts.unit || null;
@@ -201,7 +213,7 @@
     if (def.text) aria += '。' + def.text;
 
     if (front) {
-      return '<button type="button" class="' + classes.join(' ') + '" style="' + nationVars(def.faction) + '"' + data +
+      return '<button type="button" class="' + classes.join(' ') + '" style="' + cardStyleVars(def, unit) + '"' + data +
         ' aria-label="' + attr(aria) + '" title="' + attr(def.name + (def.text ? '｜' + def.text : '')) + '">' +
         '<span class="china-fc-head">' +
           '<span class="card-type-icon">' + typeIcon(def.type) + '</span>' +
@@ -226,7 +238,7 @@
           '<span class="card-stat defense' + (unit && unit.damage > 0 ? ' is-damaged' : '') + '">' + icon('i-shield') + dfn + '</span>' +
         '</span>'
       : '<span class="card-order-label">指令</span>';
-    return '<button type="button" class="' + classes.join(' ') + '" style="' + nationVars(def.faction) + '"' + data +
+    return '<button type="button" class="' + classes.join(' ') + '" style="' + cardStyleVars(def, unit) + '"' + data +
       ' aria-label="' + attr(aria) + '" title="' + attr(def.name + (def.text ? '｜' + def.text : '')) + '">' +
       '<span class="card-frame" aria-hidden="true"></span>' +
       '<span class="card-top">' +
@@ -439,15 +451,23 @@
         '</button>' +
       '</aside>';
     }
-    var log = App.game.state.log.slice(-90).map(function (l) {
+    var allLog = App.game.state.log;
+    var log = allLog.slice(-90);
+    var newCount = Math.max(0, Math.min(log.length, allLog.length - (App.lastLogLength || 0)));
+    App.lastLogLength = allLog.length;
+    App.logNewCount = newCount;
+    var firstNew = Math.max(0, log.length - newCount);
+    var logHtml = log.map(function (l, i) {
       var cls = 'log-entry kind-' + (l.kind || 'system') + (l.side === 0 || l.side === 1 ? ' side-' + l.side : '');
-      return '<div class="' + cls + '"><span class="log-text">' + esc(l.text) + '</span></div>';
+      if (i >= firstNew) cls += ' is-new';
+      return '<div class="' + cls + '"' + (i >= firstNew ? ' style="--log-delay:' + (i - firstNew) + '"' : '') +
+        '><span class="log-text">' + esc(l.text) + '</span></div>';
     }).join('');
     return '<aside class="rail rail-left battle-log-rail" aria-label="战报" style="--log-width:' + App.logWidth + 'px">' +
       '<div class="rail-head"><h3>战报</h3>' +
         '<button type="button" class="log-collapse" data-action="toggle-log" aria-label="收起战报" title="收起战报">收起 ‹</button>' +
       '</div>' +
-      '<div class="log-list">' + (log || '<div class="log-entry kind-system"><span class="log-text">战斗尚未开始。</span></div>') + '</div>' +
+      '<div class="log-list">' + (logHtml || '<div class="log-entry kind-system"><span class="log-text">战斗尚未开始。</span></div>') + '</div>' +
       '<div class="rail-foot">山地 · 河流 · 铁路 · 城市<br>地形就是第二条战线。</div>' +
       '<span class="log-resize" data-log-resize title="拖动调整战报宽度" aria-hidden="true"></span>' +
     '</aside>';
@@ -888,7 +908,14 @@
   function scheduleAfterRender() {
     requestAnimationFrame(function () {
       var log = document.querySelector('.log-list');
-      if (log) log.scrollTop = log.scrollHeight;
+      if (log) {
+        if (App.logNewCount > 0) {
+          log.scrollTo({ top: log.scrollHeight, behavior: (Motion && Motion.reduced) ? 'auto' : 'smooth' });
+        } else {
+          log.scrollTop = log.scrollHeight;
+        }
+      }
+      App.logNewCount = 0;
       hideTooltip();
       animateHandDiff();
       animateSelectedHand();
@@ -935,6 +962,9 @@
     App.gameOverSoundPlayed = false;
     App.lastHandUids = [];
     App.lastSelectedHandUid = null;
+    App.lastLogLength = 0;
+    App.logNewCount = 0;
+    App.battleEpoch = Date.now();
     App.lastTurnKey = null;
     App.turnBannerUntil = 0;
     clearTurnBanner();
@@ -1424,6 +1454,26 @@
     executePlayCard(card.uid, {});
   }
 
+  function toggleLogPanel() {
+    App.logOpen = !App.logOpen;
+    try { localStorage.setItem('china.logOpen', App.logOpen ? '1' : '0'); } catch (e) { /* ignore */ }
+    var rail = document.querySelector('.battle-log-rail');
+    var layout = document.querySelector('.battle-layout');
+    if (rail) {
+      var holder = document.createElement('div');
+      holder.innerHTML = renderLogRail();
+      rail.replaceWith(holder.firstElementChild);
+    }
+    if (layout) {
+      layout.classList.toggle('is-log-collapsed', !App.logOpen);
+      layout.style.setProperty('--log-w', App.logWidth + 'px');
+    }
+    requestAnimationFrame(function () {
+      var list = document.querySelector('.log-list');
+      if (list) list.scrollTop = list.scrollHeight;
+    });
+  }
+
   function handleAction(el) {
     var action = el.getAttribute('data-action');
     switch (action) {
@@ -1449,9 +1499,7 @@
         if (App.soundOn) { Sound.ensure(); Sound.play('click'); }
         render(); break;
       case 'toggle-log':
-        App.logOpen = !App.logOpen;
-        try { localStorage.setItem('china.logOpen', App.logOpen ? '1' : '0'); } catch (e) { /* ignore */ }
-        render(); break;
+        toggleLogPanel(); break;
       case 'toggle-voice':
         App.voiceOn = !App.voiceOn;
         if (Audio) Audio.setVoice(App.voiceOn);
@@ -1496,7 +1544,7 @@
       case 'restart-battle': startBattle(); break;
       case 'main-menu':
         App.session += 1; App.game = null; App.screen = 'menu'; App.overlay = null;
-        App.aiRunning = false; App.busy = false; App.lastHandUids = []; clearSelection(); render(); break;
+        App.aiRunning = false; App.busy = false; App.lastHandUids = []; App.lastLogLength = 0; App.logNewCount = 0; clearSelection(); render(); break;
       default: break;
     }
   }

@@ -2372,3 +2372,27 @@ body.is-resizing-log { cursor: col-resize !important; user-select: none; }
 .china-battle .hand-card.is-unaffordable:hover {
   transform: none !important;
 }
+
+/* 战报新消息：只对新增加的行播放，不重播旧消息 */
+.china-battle .log-entry.is-new {
+  animation: log-entry-in .34s cubic-bezier(.16,.84,.24,1) both;
+  animation-delay: calc(var(--log-delay, 0) * 45ms);
+}
+.china-battle .log-entry.is-new::before {
+  animation: log-mark-in .42s cubic-bezier(.16,.84,.24,1) both;
+  animation-delay: calc(var(--log-delay, 0) * 45ms);
+}
+@keyframes log-entry-in {
+  0% { opacity: 0; transform: translate3d(-12px, 5px, 0); }
+  55% { opacity: 1; transform: translate3d(1px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes log-mark-in {
+  0% { opacity: 0; transform: rotate(45deg) scale(.4); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+html.reduce-motion .china-battle .log-entry.is-new,
+html.reduce-motion .china-battle .log-entry.is-new::before { animation: none; }
+
+/* 重绘时延续 ready 呼吸相位，避免整块牌桌重建造成亮度闪烁 */
+.unit-card.is-ready::before { animation-delay: var(--ready-delay, 0s); }
